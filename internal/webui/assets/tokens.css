@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --paper: #17191c;
+  --surface: #1f2226;
+  --raised: #272b30;
+  --well: #121416;
+  --ink: #f1f0ec;
+  --secondary: #d2d5d8;
+  --muted: #a5abb2;
+  --rule: #3a3f45;
+  --field-edge: #737a84;
+  --accent: #f1ba65;
+  --on-accent: #251c0e;
+  --accent-hover: #ffd08a;
+  --tint: #342d22;
+  --cool: #9ecbea;
+  --cool-soft: #465868;
+  --danger: #ffaaa0;
+  --error-bg: #3a2526;
+  --font:
+    "Instrument Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --container: 1240px;
+  --gutter: clamp(18px, 4vw, 64px);
+}

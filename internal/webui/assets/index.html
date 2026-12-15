@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="管理本地 Cloud Exporter 的云账号、采集、存储与监控输出。"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud Exporter 控制台</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <script defer src="overview.js"></script>
+    <script defer src="coverage.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="tasks.js"></script>
+    <script defer src="products.js"></script>
+    <script defer src="outputs.js"></script>
+    <script defer src="ui.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="bar container">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >Cloud Exporter
+        </div>
+        <span class="local">采集控制台</span>
+        <button id="logout" class="quiet end" hidden>退出</button>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <section id="login" class="login">
+        <div class="access">
+          <h1>连接本地控制台</h1>
+          <p>使用启动日志中指定的本机管理口令，管理云账号、采集和投递。</p>
+          <form id="auth">
+            <label for="key">管理口令</label>
+            <div class="secret-entry">
+            <input
+              type="password"
+              name="key"
+              id="key"
+              autocomplete="current-password"
+              aria-describedby="key-source"
+              required
+            />
+            <button type="button" id="show-key" class="quiet" aria-controls="key" aria-pressed="false" aria-label="显示口令内容">显示</button>
+            </div>
+            <button class="primary">进入控制台</button>
+            <div id="key-source" class="key-source">
+              <span>默认口令文件</span
+              ><code>data/bcm.sqlite3.web/access-token</code>
+            </div>
+          </form>
+        </div>
+        <figure class="topology">
+          <figcaption>指标数据流向</figcaption>
+          <div class="diagram">
+            <div class="source-node">
+              <span class="port" aria-hidden="true"></span>百度云 BCM
+            </div>
+            <div class="trunk" aria-hidden="true"></div>
+            <div class="processor">
+              <div class="core-name">
+                <span class="mark" aria-hidden="true"
+                  ><i></i><i></i><i></i></span
+                >Cloud Exporter
+              </div>
+              <div class="store-types">
+                <span>API 归档</span><span>标准样本</span><span>收发记录</span>
+              </div>
+            </div>
+            <div class="fork" aria-hidden="true"></div>
+            <div class="sinks">
+              <div><strong>Prometheus 抓取</strong><code>/metrics</code></div>
+              <div><strong>主动推送</strong><code>Remote Write</code></div>
+            </div>
+          </div>
+        </figure>
+      </section>
+      <section id="console" hidden>
+        <h1 class="sr-only">采集控制台</h1>
+        <nav aria-label="控制台导航">
+          <a href="#overview">运行概览</a><a href="#coverage">产品覆盖</a><a href="#accounts">云账号</a>
+          <a href="#collection">采集策略</a><a href="#storage">存储设置</a>
+          <a href="#outputs">监控输出</a>
+        </nav>
+        <aside id="task-status" aria-label="手动采集任务" hidden></aside>
+        <div id="panel" tabindex="-1"></div>
+      </section>
+      <p id="message" role="status" aria-live="polite"></p>
+      <noscript>请启用 JavaScript 以编辑配置。</noscript>
+    </main>
+  </body>
+</html>

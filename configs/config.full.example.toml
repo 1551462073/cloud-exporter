@@ -1,0 +1,39 @@
+listen = "127.0.0.1:9108"
+
+[storage]
+path = "data/bcm.sqlite3"
+raw_days = 7
+sample_days = 30
+audit_days = 30
+stage_hours = 24
+compress_bytes = 512
+max_mib = 4096
+
+[collection]
+interval = 60
+delay = 120
+lookback = 300
+discovery = 3600
+workers = 4
+qps = 8
+stale = 900
+
+[[accounts]]
+provider = "baidu_bcm"
+id = "production"
+regions = ["bj"]
+scopes = [] # 空数组表示该厂商内置目录中的全部产品
+statistics = ["avg"]
+ak_env = "BCE_ACCESS_KEY_ID"
+sk_env = "BCE_SECRET_ACCESS_KEY"
+token_env = "BCE_SESSION_TOKEN"
+# 使用文件时移除上述三个环境变量引用
+# credential_file = "/run/secrets/bce.json"
+# role = "百度账号ID/只读角色名称"
+
+# [[outputs]]
+# type = "prometheus_remote_write"
+# id = "primary"
+# url = "https://prom.example.com/api/v1/write"
+# send_late_history = true # 接收端允许乱序写入后可开启
+# token_file = "/run/secrets/prom-token"

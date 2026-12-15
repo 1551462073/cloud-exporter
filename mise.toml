@@ -1,0 +1,18 @@
+[tools]
+go = "1.26.11"
+
+[tasks.build]
+run = "go build -o bin/cloud-exporter ./cmd/cloud-exporter"
+
+[tasks.test]
+run = "go test ./..."
+
+[tasks.test-full-local]
+description = "Run race and integration tests with disposable MySQL, PostgreSQL and a local Prometheus"
+run = '''
+set -eu
+: "${CLOUD_EXPORTER_TEST_MYSQL_DSN:?set a DSN for an empty disposable MySQL database}"
+: "${CLOUD_EXPORTER_TEST_POSTGRES_DSN:?set a DSN for an empty disposable PostgreSQL database}"
+: "${PROMETHEUS_BINARY:?set the absolute path to the Prometheus executable}"
+BCM_LIVE_TEST=0 BCM_LIVE_CATALOG=0 go test -race -shuffle=on -count=1 -v ./...
+'''
