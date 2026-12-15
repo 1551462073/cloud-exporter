@@ -1,0 +1,6 @@
+/data/
+/bin/
+/config.toml
+.env
+/credentials*.json
+/.hallmark/
